@@ -1,3 +1,5 @@
+
+
 <p align="center"><a href='https://blobs.xom9ik.com'><img src='https://github.com/xom9ikk/animated-blobs/raw/master/public/icons/icon-512x512.png' height='60' alt='Blobs Logo' aria-label='blobs.xom9ik.com' /></a></p>
 <p align="center">
   <a href='https://blobs.xom9ik.com'>Animated blobs generator</a>
@@ -49,6 +51,11 @@ $ git clone https://github.com/xom9ikk/animated-blobs.git
 Install the dependencies
 ```bash
 $ npm i
+```
+
+Run lint checks
+```bash
+$ npm run lint
 ```
 
 Run in `dev` mode with hot reload. `dev` server will run at `http://localhost:3000`
