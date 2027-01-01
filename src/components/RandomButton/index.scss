@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 .random-button {
 
   border: 1px solid $white;
@@ -14,7 +16,7 @@
   &:hover {
     cursor: pointer;
     transform: scale(1.1);
-    background: darken($primary-color, 5);
+    background: color.adjust($primary-color, $lightness: -5%);
 
     img {
       transform: rotate(-15deg);

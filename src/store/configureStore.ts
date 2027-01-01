@@ -1,7 +1,4 @@
-import {
-  createStore, applyMiddleware, Middleware,
-} from 'redux';
-import { createWrapper } from 'next-redux-wrapper';
+import { createStore, applyMiddleware, Middleware } from 'redux';
 import { composeWithDevTools } from 'redux-devtools-extension';
 import { rootReducer } from '@store/reducers';
 
@@ -12,6 +9,4 @@ const bindMiddleware = (middleware: Array<Middleware>) => {
   return applyMiddleware(...middleware);
 };
 
-const initStore = () => createStore(rootReducer, bindMiddleware([]));
-
-export const wrapper = createWrapper(initStore);
+export const store = createStore(rootReducer, bindMiddleware([]));

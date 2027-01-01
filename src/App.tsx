@@ -1,14 +1,14 @@
 import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
+import { Provider, useDispatch } from 'react-redux';
 import ReactTooltip from 'react-tooltip';
 import { SystemActions } from '@store/actions';
-import { wrapper } from '@store/configureStore';
+import { store } from '@store/configureStore';
 import { useUtils } from '@use/utils';
-import '../styles/index.scss';
+import { Index } from './pages';
 
 const { getRandomInt } = useUtils();
 
-const App = ({ Component, pageProps }: any) => {
+const Page = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -18,7 +18,7 @@ const App = ({ Component, pageProps }: any) => {
 
   return (
     <>
-      <Component {...pageProps} />
+      <Index />
       <ReactTooltip
         id="tooltip"
         place="top"
@@ -31,4 +31,8 @@ const App = ({ Component, pageProps }: any) => {
   );
 };
 
-export default wrapper.withRedux(App);
+export const App = () => (
+  <Provider store={store}>
+    <Page />
+  </Provider>
+);
