@@ -1,0 +1,11 @@
+{
+  "name": "blobs",
+  "compatibility_date": "2026-12-31",
+  // A preview for each pull request, with its own link.
+  "previews": {},
+  "assets": {
+    "directory": "./build",
+    // Single-page app: unknown paths serve index.html.
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,18 +1,17 @@
-import { MainLayout } from '@layouts/main';
+import { Header } from '@components/Header';
 import { BlobPreview } from '@components/BlobPreview';
 import { Controls } from '@components/Controls';
 import { Info } from '@components/Info';
 import { Footer } from '@components/Footer';
 
-const Index = () => (
-  <MainLayout title="Animated Blobs Generator - Create cool animated GIF or SVG shapes for your designs">
+export const Index = () => (
+  <>
+    <Header />
     <main>
       <BlobPreview />
       <Controls />
       <Info />
       <Footer />
     </main>
-  </MainLayout>
+  </>
 );
-
-export default Index;

@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 .code-preview {
   background: #424242;
   border-radius: 8px;
@@ -12,13 +14,13 @@
     }
 
     &::-webkit-scrollbar-thumb {
-      background: lighten($primary-color, 10) !important;
+      background: color.adjust($primary-color, $lightness: 10%) !important;
       border: 5px solid #424242 !important;
       border-radius: 10px !important;
       transition: background .5s ease-in-out !important;
 
       &:hover {
-        background: darken($primary-color, 10) !important;
+        background: color.adjust($primary-color, $lightness: -10%) !important;
       }
     }
   }

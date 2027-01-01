@@ -83,9 +83,7 @@ export const useCaptureCanvas = () => {
         .catch(console.error);
   };
 
-  const getWorker = () => new Worker("../workers/gif.worker", {
-    type: "module",
-  });
+  const getWorker = () => new Worker(new URL("../workers/gif.worker.ts", import.meta.url));
 
 
   const startWorker: IStartWorker = async (payload, imagesData) => {
@@ -151,7 +149,7 @@ export const useCaptureCanvas = () => {
   };
 
   const extractImageData: IExtractImageData = () => {
-    return new Promise((resolve) => {
+    return new Promise<void>((resolve) => {
       nonBlockingLoop(ctx.current.ctxData.length, (i) => {
         const canvasContext = ctx.current.ctxData[i];
         const imageData = canvasContext.getImageData(0, 0, ctx.current.options.width, ctx.current.options.height);
@@ -161,7 +159,7 @@ export const useCaptureCanvas = () => {
   }
 
   const addFrames: IAddFrames = (encoder, isRevert) => {
-    return new Promise((resolve) => {
+    return new Promise<void>((resolve) => {
       nonBlockingLoop(ctx.current.imagesData.length, (i) => {
         encoder.addFrame(ctx.current.imagesData[i], true);
       }, resolve, isRevert);
@@ -169,7 +167,7 @@ export const useCaptureCanvas = () => {
   }
 
   const sendImageDataToWorker: ISendImageDataToWorker = (imagesData) => {
-    return new Promise((resolve) => {
+    return new Promise<void>((resolve) => {
       nonBlockingLoop(imagesData.length, (i) => {
         ctx.current.worker.postMessage({
           type: EnumWorkerType.ImageData,

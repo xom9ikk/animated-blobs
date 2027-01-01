@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 *,
 *:before,
 *:after {
@@ -92,7 +94,7 @@ svg {
   border-radius: 12px !important;
   padding: 12px !important;
   font-size: 12px !important;
-  background: darken($background-primary-color, 2) !important;
+  background: color.adjust($background-primary-color, $lightness: -2%) !important;
   box-shadow: 10px 10px 30px #e9e9e9, -10px -10px 30px $white;
   font-family: 'Nunito Light', sans-serif;
   color: $text-color;

@@ -1,7 +1,7 @@
 import {
   FC, useEffect, useState,
 } from 'react';
-import { useRouter } from 'next/router';
+import { useRouter } from '@use/router';
 import { useDispatch, useSelector } from 'react-redux';
 import useClipboard from 'react-use-clipboard';
 import { Slider } from '@components/Slider';

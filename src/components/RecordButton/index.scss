@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 $bg: #000;
 $grey: rgb(162, 162, 162);
 $cont-size: 60px;
@@ -20,7 +22,7 @@ $bezier: cubic-bezier(.4, -.9, .9, 1);
 @mixin animate($val, $colon) {
   @include animation(to_ + $val) {
     @for $i from 1 to $val {
-      #{100/$val*$i}% {
+      #{math.div(100, $val) * $i}% {
         @if ($i < 10) {
           content: $colon + '0' + $i;
         } @else {
@@ -42,7 +44,7 @@ $bezier: cubic-bezier(.4, -.9, .9, 1);
   top: 50%;
   width: $val;
   height: $val;
-  margin: -$val/2 0 -$val/2;
+  margin: math.div(-$val, 2);
 }
 
 @mixin delay($time) {
@@ -119,7 +121,7 @@ $bezier: cubic-bezier(.4, -.9, .9, 1);
     & + label:after {
       @include center($inner-size);
       content: '';
-      border-radius: $inner-size/2;
+      border-radius: math.div($inner-size, 2);
       background: $danger;
       cursor: pointer;
     }

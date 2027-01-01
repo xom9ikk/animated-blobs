@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 .button {
   $block: &;
 
@@ -52,7 +54,7 @@
 
     &:hover {
       cursor: pointer;
-      background: darken($primary-color, 2);
+      background: color.adjust($primary-color, $lightness: -2%);
     }
   }
 }

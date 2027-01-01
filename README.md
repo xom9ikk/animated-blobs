@@ -53,13 +53,12 @@ $ npm i
 
 Run in `dev` mode with hot reload. `dev` server will run at `http://localhost:3000`
 ```bash
-$ npm run dev
+$ npm start
 ```
 
-Build for `production` and run server. `production` server will run at `http://localhost:3000`
+Build for `production`, the site lies in `build` then
 ```bash
 $ npm run build
-$ npm start
 ```
 
 ## License

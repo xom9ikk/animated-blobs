@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 .tab {
   margin-right: 30px;
   cursor: pointer;
@@ -44,7 +46,7 @@
 
   &__remove {
     position: absolute;
-    background: darken($background-primary-color, 10);
+    background: color.adjust($background-primary-color, $lightness: -10%);
     opacity: 0.8;
     width: 20px;
     height: 20px;

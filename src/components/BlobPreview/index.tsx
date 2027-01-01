@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { useSelector } from 'react-redux';
-import { useRouter } from 'next/router';
+import { useRouter } from '@use/router';
 import { BlobSvg } from '@components/BlobSvg';
 import { BlobAggregator } from '@components/BlobAggregator';
 import { getBlobs, getIsRec } from '@store/selectors';
